@@ -31,12 +31,12 @@ There are multiple ways to obtain a heap snapshot:
 > Works in all actively maintained versions of Node.js
 
 Run node with `--inspect` flag and open the inspector.
-![open inspector][open inspector image]
+![open inspector](https://nodejs.org/static/images/docs/guides/diagnostics/tools.png)
 
 The simplest way to get a Heap Snapshot is to connect an inspector to your
 process running locally. Then go to Memory tab and take a heap snapshot.
 
-![take a heap snapshot][take a heap snapshot image]
+![take a heap snapshot](https://nodejs.org/static/images/docs/guides/diagnostics/snapshot.png)
 
 #### 2. Use `--heapsnapshot-signal` flag
 
@@ -143,22 +143,18 @@ Following steps should produce a clean diff between snapshots.
    contain what was leaking.
 6. Open Chromium/Chrome dev tools and go to _Memory_ tab
 7. Load the older snapshot file first, and the newer one second.
-   ![Load button in tools][load button image]
+   ![Load button in tools](https://nodejs.org/static/images/docs/guides/diagnostics/load-snapshot.png)
 8. Select the newer snapshot and switch mode in the dropdown at the top from
-   _Summary_ to _Comparison_. ![Comparison dropdown][comparison image]
+   _Summary_ to _Comparison_. ![Comparison dropdown](https://nodejs.org/static/images/docs/guides/diagnostics/compare.png)
 9. Look for large positive deltas and explore the references that caused
    them in the bottom panel.
 
 You can practice capturing heap snapshots and finding memory leaks with [this
 heap snapshot exercise][heapsnapshot exercise].
 
-[open inspector image]: /static/images/docs/guides/diagnostics/tools.png
-[take a heap snapshot image]: /static/images/docs/guides/diagnostics/snapshot.png
 [heapsnapshot-signal flag]: https://nodejs.org/api/cli.html#--heapsnapshot-signalsignal
 [heapdump package]: https://www.npmjs.com/package/heapdump
 [`writeHeapSnapshot` docs]: https://nodejs.org/api/v8.html#v8writeheapsnapshotfilenameoptions
 [openprofiling]: https://github.com/vmarchaud/openprofiling-node
-[load button image]: /static/images/docs/guides/diagnostics/load-snapshot.png
-[comparison image]: /static/images/docs/guides/diagnostics/compare.png
 [heapsnapshot exercise]: https://github.com/naugtur/node-example-heapdump
 [Chrome Developer Tools]: https://developer.chrome.com/docs/devtools/
